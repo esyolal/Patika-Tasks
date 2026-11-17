@@ -50,11 +50,10 @@ public class Startup
         services.AddFluentValidationClientsideAdapters();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-        var config = new MapperConfiguration(cfg =>
+        services.AddAutoMapper(cfg =>
         {
-            cfg.AddProfile(new MapperConfig());
-        });
-        services.AddSingleton(config.CreateMapper());
+            cfg.LicenseKey = Configuration["AutoMapper:LicenseKey"];
+        }, typeof(MapperConfig));
 
 
         services.AddMediatR(typeof(CreateCustomerCommand).GetTypeInfo().Assembly);

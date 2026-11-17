@@ -7,17 +7,15 @@ public class UpdateBookCommand
 {
     public int Id { get; set; }
     public string Title { get; set; }
-    public string Author { get; set; }
-    public string Genre { get; set; }
-    public decimal Price { get; set; }
+    public int AuthorId { get; set; }
+    public int GenreId { get; set; }
 
-    public UpdateBookCommand(int id, string title, string author, string genre, decimal price)
+    public UpdateBookCommand(int id, string title, int authorId, int genreId)
     {
         Id = id;
         Title = title;
-        Author = author;
-        Genre = genre;
-        Price = price;
+        AuthorId = authorId;
+        GenreId = genreId;
     }
 }
 
@@ -36,9 +34,8 @@ public class UpdateBookCommandHandler
         if (book == null) throw new InvalidOperationException("Book not found.");
 
         book.Title = command.Title;
-        book.Author = command.Author;
-        book.Genre = command.Genre;
-        book.Price = command.Price;
+        book.AuthorId = command.AuthorId;
+        book.GenreId = command.GenreId;
         _dbContext.SaveChanges();
     }
 }
